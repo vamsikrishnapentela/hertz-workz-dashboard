@@ -16,12 +16,12 @@ Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?us
 - Sign-up API
 - Login API with JWT cookie authentication
 - Login form connected to the login API
+- Sign-up form connected to the sign-up API
 - Protected dashboard API
 - Basic server-side validation and error responses
 
 ## Pending
 
-- Connect the sign-up form to the sign-up API
 - Connect the dashboard to the dashboard API
 - Replace static dashboard values with API data
 - Add loading and API error messages
