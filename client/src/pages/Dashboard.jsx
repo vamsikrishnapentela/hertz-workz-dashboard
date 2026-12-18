@@ -1,8 +1,7 @@
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   LogOut,
-  ArrowUpRight,
-  ArrowDownRight,
 } from "lucide-react";
 import {
   AreaChart,
@@ -19,13 +18,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { useNavigate } from "react-router-dom";
-
-const stats = [
-  { label: "Total Users", value: "12,450", delta: "+12.5%", up: true },
-  { label: "Total Revenue", value: "₹4,50,000", delta: "+8.2%", up: true },
-  { label: "Active Users", value: "8,420", delta: "+15.3%", up: true },
-  { label: "Churn Rate", value: "2.4%", delta: "-0.6%", up: false },
-];
+import api from "../services/api";
 
 const userData = [
   { month: "Jan", users: 120 },
@@ -66,6 +59,57 @@ function ChartTooltip({ active, payload, label, prefix = "" }) {
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [dashboardStats, setDashboardStats] = useState(null);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchDashboard = async () => {
+      try {
+        const response = await api.get("/dashboard");
+        setUser(response.data.user);
+        setDashboardStats(response.data.stats);
+      } catch (requestError) {
+        if (requestError.response?.status === 401) {
+          navigate("/login");
+          return;
+        }
+
+        setError(
+          requestError.response?.data?.message ||
+            "Unable to load dashboard data."
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchDashboard();
+  }, [navigate]);
+
+  const stats = dashboardStats
+    ? [
+        {
+          label: "Total Users",
+          value: dashboardStats.totalUsers.toLocaleString("en-IN"),
+        },
+        {
+          label: "Total Revenue",
+          value: `₹${dashboardStats.revenue.toLocaleString("en-IN")}`,
+        },
+        {
+          label: "Active Users",
+          value: dashboardStats.activeUsers.toLocaleString("en-IN"),
+        },
+        {
+          label: "Growth",
+          value: `${dashboardStats.growth}%`,
+        },
+      ]
+    : [];
+
+  const userInitial = user?.name?.charAt(0).toUpperCase() || "U";
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex overflow-x-hidden">
@@ -124,11 +168,15 @@ export default function Dashboard() {
               <LogOut size={17} />
             </button>
             <div className="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-semibold flex items-center justify-center">
-              V
+              {userInitial}
             </div>
             <div className="hidden sm:block leading-tight">
-              <p className="text-sm font-medium text-slate-900">Admin User</p>
-              <p className="text-xs text-slate-500">admin@hertzworkz.io</p>
+              <p className="text-sm font-medium text-slate-900">
+                {user?.name || "User"}
+              </p>
+              <p className="text-xs text-slate-500">
+                {user?.email || ""}
+              </p>
             </div>
           </div>
         </header>
@@ -144,6 +192,16 @@ export default function Dashboard() {
             </p>
           </div>
 
+          {isLoading && (
+            <p className="text-sm text-slate-500">Loading dashboard...</p>
+          )}
+
+          {error && (
+            <p className="text-sm text-red-600" role="alert">
+              {error}
+            </p>
+          )}
+
           {/* KPI row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map((item) => (
@@ -157,18 +215,6 @@ export default function Dashboard() {
                 <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-xl xl:text-2xl font-semibold tracking-tight tabular-nums text-slate-900">
                     {item.value}
-                  </span>
-                  <span
-                    className={`inline-flex items-center text-xs font-medium ${
-                      item.up ? "text-blue-600" : "text-slate-500"
-                    }`}
-                  >
-                    {item.up ? (
-                      <ArrowUpRight size={13} />
-                    ) : (
-                      <ArrowDownRight size={13} />
-                    )}
-                    {item.delta}
                   </span>
                 </div>
               </div>

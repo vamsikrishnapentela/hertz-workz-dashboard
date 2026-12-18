@@ -18,12 +18,11 @@ Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?us
 - Login form connected to the login API
 - Sign-up form connected to the sign-up API
 - Protected dashboard API
+- Dashboard connected to the dashboard API
 - Basic server-side validation and error responses
 
 ## Pending
 
-- Connect the dashboard to the dashboard API
-- Replace static dashboard values with API data
-- Add loading and API error messages
+- Replace static chart data with API chart data
 - Protect the dashboard route on the frontend
 - Test the complete login-to-dashboard flow
