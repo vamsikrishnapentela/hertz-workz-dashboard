@@ -1,0 +1,277 @@
+import {
+  LayoutDashboard,
+  LogOut,
+  ArrowUpRight,
+  ArrowDownRight,
+} from "lucide-react";
+import {
+  AreaChart,
+  Area,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import { useNavigate } from "react-router-dom";
+
+const stats = [
+  { label: "Total Users", value: "12,450", delta: "+12.5%", up: true },
+  { label: "Total Revenue", value: "₹4,50,000", delta: "+8.2%", up: true },
+  { label: "Active Users", value: "8,420", delta: "+15.3%", up: true },
+  { label: "Churn Rate", value: "2.4%", delta: "-0.6%", up: false },
+];
+
+const userData = [
+  { month: "Jan", users: 120 },
+  { month: "Feb", users: 180 },
+  { month: "Mar", users: 150 },
+  { month: "Apr", users: 260 },
+  { month: "May", users: 320 },
+  { month: "Jun", users: 400 },
+];
+
+const revenueData = [
+  { month: "Jan", revenue: 12000 },
+  { month: "Feb", revenue: 18000 },
+  { month: "Mar", revenue: 15000 },
+  { month: "Apr", revenue: 25000 },
+  { month: "May", revenue: 30000 },
+  { month: "Jun", revenue: 42000 },
+];
+
+const trafficData = [
+  { name: "Organic", value: 45, color: "#1d4ed8" },
+  { name: "Direct", value: 30, color: "#3b82f6" },
+  { name: "Social", value: 25, color: "#93c5fd" },
+];
+
+function ChartTooltip({ active, payload, label, prefix = "" }) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-slate-900 text-white px-3 py-2 rounded-lg text-xs shadow-lg border border-slate-800">
+      <p className="text-slate-400 mb-0.5">{label}</p>
+      <p className="font-semibold tabular-nums">
+        {prefix}
+        {payload[0].value.toLocaleString("en-IN")}
+      </p>
+    </div>
+  );
+}
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+      {/* Sidebar */}
+      <aside className="w-60 bg-slate-900 text-white hidden md:flex flex-col">
+        <div className="h-16 px-5 flex items-center border-b border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-md bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
+              H
+            </div>
+            <span className="font-semibold tracking-tight text-base">
+              Hertz<span className="text-blue-400">Workz</span>
+            </span>
+          </div>
+        </div>
+
+        <nav className="flex-1 p-3">
+          <div className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white">
+            <LayoutDashboard size={16} />
+            Overview
+          </div>
+        </nav>
+
+        <div className="p-3 border-t border-slate-800">
+          <button
+            onClick={() => navigate("/login")}
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+          >
+            <LogOut size={16} />
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Top bar */}
+        <header className="h-16 bg-white border-b border-slate-200 px-5 md:px-8 flex items-center justify-between">
+          <span className="font-semibold text-sm text-slate-800">
+            Analytics Dashboard
+          </span>
+
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-semibold flex items-center justify-center">
+              V
+            </div>
+            <div className="hidden sm:block leading-tight">
+              <p className="text-sm font-medium text-slate-900">Admin User</p>
+              <p className="text-xs text-slate-500">admin@hertzworkz.io</p>
+            </div>
+          </div>
+        </header>
+
+        {/* Page body */}
+        <main className="p-5 md:p-8 max-w-6xl w-full mx-auto space-y-6">
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+              Overview
+            </h1>
+            <p className="text-sm text-slate-500 mt-0.5">
+              Key metrics and growth across your workspace.
+            </p>
+          </div>
+
+          {/* KPI row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {stats.map((item) => (
+              <div
+                key={item.label}
+                className="bg-white border border-slate-200 rounded-lg p-5"
+              >
+                <p className="text-xs font-medium text-slate-500">
+                  {item.label}
+                </p>
+                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-xl xl:text-2xl font-semibold tracking-tight tabular-nums text-slate-900">
+                    {item.value}
+                  </span>
+                  <span
+                    className={`inline-flex items-center text-xs font-medium ${
+                      item.up ? "text-blue-600" : "text-slate-500"
+                    }`}
+                  >
+                    {item.up ? (
+                      <ArrowUpRight size={13} />
+                    ) : (
+                      <ArrowDownRight size={13} />
+                    )}
+                    {item.delta}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* User Growth + Traffic side by side */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-5">
+              <div className="mb-4">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  User Growth
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Monthly registered users
+                </p>
+              </div>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={userData}>
+                    <defs>
+                      <linearGradient id="userFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#2563eb" stopOpacity={0.18} />
+                        <stop offset="100%" stopColor="#2563eb" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                    <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#64748b" }} />
+                    <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#64748b" }} />
+                    <Tooltip content={<ChartTooltip />} />
+                    <Area
+                      type="monotone"
+                      dataKey="users"
+                      stroke="#2563eb"
+                      strokeWidth={2}
+                      fill="url(#userFill)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col">
+              <div className="mb-2">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  Traffic Sources
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Share of total visits
+                </p>
+              </div>
+              <div className="h-44 my-auto">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={trafficData}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={52}
+                      outerRadius={76}
+                      paddingAngle={2}
+                      stroke="none"
+                    >
+                      {trafficData.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<ChartTooltip />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="space-y-2 pt-3 border-t border-slate-100">
+                {trafficData.map((item) => (
+                  <div
+                    key={item.name}
+                    className="flex items-center justify-between text-xs"
+                  >
+                    <span className="flex items-center gap-2 text-slate-600">
+                      <span
+                        className="w-2.5 h-2.5 rounded-sm"
+                        style={{ backgroundColor: item.color }}
+                      />
+                      {item.name}
+                    </span>
+                    <span className="font-medium tabular-nums text-slate-900">
+                      {item.value}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Revenue Bar Chart */}
+          <div className="bg-white border border-slate-200 rounded-lg p-5">
+            <div className="mb-4">
+              <h2 className="text-sm font-semibold text-slate-900">Revenue</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Monthly gross revenue (INR)
+              </p>
+            </div>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={revenueData} barSize={32}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#64748b" }} />
+                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "#64748b" }} />
+                  <Tooltip content={<ChartTooltip prefix="₹" />} />
+                  <Bar dataKey="revenue" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
