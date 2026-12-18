@@ -64,6 +64,18 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
+  const handleLogout = async () => {
+    try {
+      await api.post("/auth/logout");
+      navigate("/login");
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.message ||
+          "Unable to sign out. Please try again."
+      );
+    }
+  };
+
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
@@ -135,7 +147,7 @@ export default function Dashboard() {
 
         <div className="p-3 border-t border-slate-800">
           <button
-            onClick={() => navigate("/login")}
+            onClick={handleLogout}
             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
           >
             <LogOut size={16} />
@@ -161,7 +173,7 @@ export default function Dashboard() {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => navigate("/login")}
+              onClick={handleLogout}
               className="md:hidden w-8 h-8 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100"
               aria-label="Sign out"
             >

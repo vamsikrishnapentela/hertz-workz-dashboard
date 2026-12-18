@@ -19,6 +19,7 @@ Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?us
 - Sign-up form connected to the sign-up API
 - Protected dashboard API
 - Dashboard connected to the dashboard API
+- Logout API and sign-out flow
 - Basic server-side validation and error responses
 
 ## Pending
