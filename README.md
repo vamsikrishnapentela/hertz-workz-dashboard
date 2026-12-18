@@ -15,12 +15,12 @@ Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?us
 - User model
 - Sign-up API
 - Login API with JWT cookie authentication
+- Login form connected to the login API
 - Protected dashboard API
 - Basic server-side validation and error responses
 
 ## Pending
 
-- Connect the login form to the login API
 - Connect the sign-up form to the sign-up API
 - Connect the dashboard to the dashboard API
 - Replace static dashboard values with API data
