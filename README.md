@@ -20,10 +20,10 @@ Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?us
 - Protected dashboard API
 - Dashboard connected to the dashboard API
 - Logout API and sign-out flow
+- Frontend dashboard route protection
 - Basic server-side validation and error responses
 
 ## Pending
 
 - Replace static chart data with API chart data
-- Protect the dashboard route on the frontend
 - Test the complete login-to-dashboard flow
