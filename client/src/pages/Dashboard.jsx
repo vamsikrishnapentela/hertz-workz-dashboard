@@ -68,7 +68,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex overflow-x-hidden">
       {/* Sidebar */}
       <aside className="w-60 bg-slate-900 text-white hidden md:flex flex-col">
         <div className="h-16 px-5 flex items-center border-b border-slate-800">
@@ -103,12 +103,26 @@ export default function Dashboard() {
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top bar */}
-        <header className="h-16 bg-white border-b border-slate-200 px-5 md:px-8 flex items-center justify-between">
-          <span className="font-semibold text-sm text-slate-800">
-            Analytics Dashboard
-          </span>
+        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-5 md:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-md bg-blue-600 flex items-center justify-center text-white text-xs font-bold md:hidden">
+              H
+            </div>
+            <span className="font-semibold text-sm text-slate-800">
+              <span className="md:hidden">HertzWorkz</span>
+              <span className="hidden md:inline">Analytics Dashboard</span>
+            </span>
+          </div>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="md:hidden w-8 h-8 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+              aria-label="Sign out"
+            >
+              <LogOut size={17} />
+            </button>
             <div className="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-semibold flex items-center justify-center">
               V
             </div>
@@ -120,7 +134,7 @@ export default function Dashboard() {
         </header>
 
         {/* Page body */}
-        <main className="p-5 md:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <main className="p-4 sm:p-5 md:p-8 max-w-6xl w-full mx-auto space-y-6">
           <div>
             <h1 className="text-xl font-semibold tracking-tight text-slate-900">
               Overview
@@ -163,7 +177,7 @@ export default function Dashboard() {
 
           {/* User Growth + Traffic side by side */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-5">
+            <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-4 sm:p-5">
               <div className="mb-4">
                 <h2 className="text-sm font-semibold text-slate-900">
                   User Growth
@@ -172,7 +186,7 @@ export default function Dashboard() {
                   Monthly registered users
                 </p>
               </div>
-              <div className="h-64">
+              <div className="h-56 sm:h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={userData}>
                     <defs>
@@ -197,7 +211,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col">
+            <div className="bg-white border border-slate-200 rounded-lg p-4 sm:p-5 flex flex-col">
               <div className="mb-2">
                 <h2 className="text-sm font-semibold text-slate-900">
                   Traffic Sources
@@ -251,14 +265,14 @@ export default function Dashboard() {
           </div>
 
           {/* Revenue Bar Chart */}
-          <div className="bg-white border border-slate-200 rounded-lg p-5">
+          <div className="bg-white border border-slate-200 rounded-lg p-4 sm:p-5">
             <div className="mb-4">
               <h2 className="text-sm font-semibold text-slate-900">Revenue</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Monthly gross revenue (INR)
               </p>
             </div>
-            <div className="h-64">
+            <div className="h-56 sm:h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={revenueData} barSize={32}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
