@@ -2,6 +2,8 @@
 
 A basic React and Express project with login, sign-up, and dashboard screens.
 
+Video: 
+
 ## Completed
 
 - React + Vite frontend setup
