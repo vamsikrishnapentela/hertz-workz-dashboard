@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   LogOut,
+  Settings,
 } from "lucide-react";
 import {
   AreaChart,
@@ -119,11 +120,19 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <nav className="flex-1 p-3">
+        <nav className="flex-1 p-3 space-y-1">
           <div className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white">
             <LayoutDashboard size={16} />
             Overview
           </div>
+          <button
+            type="button"
+            onClick={() => navigate("/dashboard/settings")}
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800"
+          >
+            <Settings size={16} />
+            Settings
+          </button>
         </nav>
 
         <div className="p-3 border-t border-slate-800">
@@ -184,6 +193,15 @@ export default function Dashboard() {
               Key metrics and growth across your workspace.
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={() => navigate("/dashboard/settings")}
+            className="md:hidden flex items-center gap-2 px-3 py-2 rounded-md border border-slate-300 bg-white text-sm font-medium text-slate-700"
+          >
+            <Settings size={16} />
+            Dashboard settings
+          </button>
 
           {isLoading && (
             <p className="text-sm text-slate-500">Loading dashboard...</p>

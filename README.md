@@ -20,11 +20,9 @@ Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?us
 - Protected dashboard API
 - Dashboard connected to the dashboard API
 - Dashboard KPI and chart data fetched from MongoDB
+- Protected API to update dashboard KPI and chart data
 - Logout API and sign-out flow
 - Frontend dashboard route protection
 - Basic server-side validation and error responses
 
-## Pending
 
-- Make dashboard data dynamic
-- Test the complete login-to-dashboard flow
