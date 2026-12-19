@@ -2,12 +2,16 @@
 import express from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
 import User from "../models/User.js";
+import DashboardData from "../models/DashboardData.js";
 
 const router = express.Router();
 
 router.get("/", authMiddleware, async (req, res) => {
   try {
-    const user = await User.findById(req.userId).select("-password");
+    const [user, dashboardData] = await Promise.all([
+      User.findById(req.userId).select("-password"),
+      DashboardData.findOne({ key: "main" }).lean(),
+    ]);
 
     if (!user) {
       return res.status(404).json({
@@ -15,15 +19,17 @@ router.get("/", authMiddleware, async (req, res) => {
       });
     }
 
+    if (!dashboardData) {
+      return res.status(404).json({
+        message: "Dashboard data not found",
+      });
+    }
+
     res.status(200).json({
       message: "Dashboard data fetched successfully",
       user,
-      stats: {
-        totalUsers: 1250,
-        revenue: 45000,
-        activeUsers: 850,
-        growth: 24.5,
-      },
+      stats: dashboardData.stats,
+      charts: dashboardData.charts,
     });
   } catch (error) {
     console.error("Dashboard error:", error);

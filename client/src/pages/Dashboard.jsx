@@ -20,30 +20,6 @@ import {
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
-const userData = [
-  { month: "Jan", users: 120 },
-  { month: "Feb", users: 180 },
-  { month: "Mar", users: 150 },
-  { month: "Apr", users: 260 },
-  { month: "May", users: 320 },
-  { month: "Jun", users: 400 },
-];
-
-const revenueData = [
-  { month: "Jan", revenue: 12000 },
-  { month: "Feb", revenue: 18000 },
-  { month: "Mar", revenue: 15000 },
-  { month: "Apr", revenue: 25000 },
-  { month: "May", revenue: 30000 },
-  { month: "Jun", revenue: 42000 },
-];
-
-const trafficData = [
-  { name: "Organic", value: 45, color: "#1d4ed8" },
-  { name: "Direct", value: 30, color: "#3b82f6" },
-  { name: "Social", value: 25, color: "#93c5fd" },
-];
-
 function ChartTooltip({ active, payload, label, prefix = "" }) {
   if (!active || !payload?.length) return null;
   return (
@@ -61,6 +37,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [dashboardStats, setDashboardStats] = useState(null);
+  const [chartData, setChartData] = useState(null);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
@@ -82,6 +59,7 @@ export default function Dashboard() {
         const response = await api.get("/dashboard");
         setUser(response.data.user);
         setDashboardStats(response.data.stats);
+        setChartData(response.data.charts);
       } catch (requestError) {
         if (requestError.response?.status === 401) {
           navigate("/login");
@@ -122,6 +100,9 @@ export default function Dashboard() {
     : [];
 
   const userInitial = user?.name?.charAt(0).toUpperCase() || "U";
+  const userData = chartData?.userGrowth || [];
+  const revenueData = chartData?.revenue || [];
+  const trafficData = chartData?.traffic || [];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex overflow-x-hidden">
