@@ -4,6 +4,8 @@ A basic React and Express project with login, sign-up, and dashboard screens.
 
 Video: https://drive.google.com/file/d/1rpITS6mlzRAENExj73qfT8llc4UW0kGZ/view?usp=drive_link
 
+Updated video : https://drive.google.com/file/d/1rRoi-O2mcf6sn00DpwY2RS-c_EcrRofW/view?usp=sharing
+
 ## Completed
 
 - React + Vite frontend setup
